@@ -476,8 +476,8 @@ footer .g{grid-template-columns:1.5fr 1fr 1fr 1fr 1.25fr}
 footer .req{margin-top:30px;font-size:11.5px;color:var(--mute);line-height:1.7;max-width:760px}
 footer .req b{color:var(--body);font-weight:500}
 footer .bot{margin-top:22px}
-mark.ph{background:rgba(255,196,0,.18);color:#ffd35c;border-radius:4px;padding:0 4px;outline:1px dashed rgba(255,196,0,.5)}
-:root[data-theme="light"] mark.ph{color:#8a5a00;background:rgba(255,196,0,.3)}
+mark.lph{background:rgba(255,196,0,.18);color:#ffd35c;border-radius:4px;padding:0 4px;outline:1px dashed rgba(255,196,0,.5)}
+:root[data-theme="light"] mark.lph{color:#8a5a00;background:rgba(255,196,0,.3)}
 
 /* consent checkbox + form extras */
 .cons{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line2);border-radius:12px;background:var(--bg2);cursor:pointer;transition:border-color .2s}
@@ -575,9 +575,10 @@ form .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none
   .docv-panel{margin:0;max-height:none;border:0;box-shadow:none;background:#fff;color:#000;transform:none;overflow:visible}
   .docv-scroll{overflow:visible;padding:0}
   .docv-top{background:#fff;border-color:#ccc}.docv-top h2,.doc-art b,.doc-art p,.doc-art h2{color:#000!important}
-  .doc-art p{color:#222!important}mark.ph{outline:0;background:none;color:#000}
+  .doc-art p{color:#222!important}mark.lph{outline:0;background:none;color:#000}
 }
 html.rm{.docv-panel,.cookie,.sent,.doc-art{animation:none;transition:none}}
+@media(max-width:760px){.devbar{display:none!important}}
 
 /* ───── violet accents (как в прайсе) ───── */
 .row .a b,.plan .pr{background:linear-gradient(95deg,#efe8ff 0%,#b79dfc 45%,#8b5cf6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
@@ -686,6 +687,12 @@ html.rm{.pop,.chw svg *{animation:none!important}.phones{transition:none}}
 .qcard li b{display:block;font-size:13.5px;font-weight:600;color:var(--ink)}.qcard li span{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:var(--mute)}
 @media(max-width:900px){.qg{grid-template-columns:1fr;gap:30px}.qcard{position:static}}
 html.rm{.qcard li,.qbar i{transition:none}}
+/* ИИ-демо: чипы не должны вылезать за карточку */
+.shot[data-demo=ai] .win{bottom:5%;border-radius:11px;box-shadow:0 24px 50px -22px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.04)}
+.shot[data-demo=ai] .bd,.shot[data-demo=ai] .tg{min-height:0;height:100%}
+.shot[data-demo=ai] .tg{padding-bottom:10px}
+.shot[data-demo=ai] .sug{flex:none}
+@media(max-width:760px){.shot[data-demo=ai],.card:not(.full) .shot[data-demo=ai]{aspect-ratio:1.12/1}.shot[data-demo=ai] .sug span{padding:3px 8px}}
 
 /* ───── motion layer ───── */
 /* прогресс чтения */
@@ -980,7 +987,7 @@ html.rm{.who .av::after,.qz>*{animation:none}.tm li,.gu li,.btn{transition:none}
 .gm-stats b{font-size:18px;font-weight:650;letter-spacing:-.02em;color:#c9b6ff}
 .gm-stats span{font-size:11.5px;color:var(--mute)}
 .gm-f{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.gm-f li{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.55;color:var(--dim);padding:16px 16px 16px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);position:relative;transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.gm-f li{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.55;color:var(--mute);padding:16px 16px 16px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);position:relative;transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .gm-f li:hover{border-color:rgba(167,139,250,.45);transform:translateY(-3px)}
 .gm-f li::before{content:"";width:8px;height:8px;border-radius:50%;background:#8b5cf6;box-shadow:0 0 0 4px rgba(139,92,246,.2);margin-bottom:4px}
 .gm-f b{color:var(--ink);font-weight:600;font-size:14px}
@@ -2224,7 +2231,7 @@ var V={status:STATUS,name:L.name,inn:L.inn,ogrnip:L.ogrnip,address:L.address,sit
 var LBL={name:"ФИО",inn:"ИНН",ogrnip:"ОГРНИП",address:"адрес",site:"адрес сайта",hosting:"хостинг-провайдер в РФ",email:"e-mail"};
 var missing=[];
 function need(k){if(missing.indexOf(k)<0)missing.push(k)}
-function ph(k){need(k);return'<mark class="ph">['+LBL[k]+']</mark>'}
+function ph(k){need(k);return'<mark class="lph">['+LBL[k]+']</mark>'}
 
 /* conditional blocks + placeholders inside documents */
 var dv=$("docv");
@@ -2243,7 +2250,7 @@ var meta="Редакция "+(L.docVersion||"1.0")+" · действует с "+
 /* footer: requisites + documents + extra channels */
 var req=[];
 req.push(isSZ?"Самозанятый (плательщик НПД)":isIP?"Индивидуальный предприниматель":"Исполнитель");
-req.push(L.name||ph("name"));req.push("ИНН "+(L.inn||ph("inn")));if(isIP)req.push("ОГРНИП "+(L.ogrnip||ph("ogrnip")));
+req.push(L.name||"Доронин Данила");if(L.inn)req.push("ИНН "+L.inn);if(isIP&&L.ogrnip)req.push("ОГРНИП "+L.ogrnip);
 var reqEl=document.createElement("p");reqEl.className="req";reqEl.innerHTML="<b>"+req.join("</b> · <b>")+"</b>"+(L.email?" · "+L.email:"");
 var bot=document.querySelector("footer .bot");bot.parentNode.insertBefore(reqEl,bot);
 var cols=document.querySelectorAll("footer .g>div");
@@ -2315,7 +2322,6 @@ if(L.metrika){var st=getC();if(st&&st.a)loadYM();else if(!st)ck.hidden=false;
 
 /* ---------- dev warning (only on file:// / localhost) ---------- */
 if(missing.length&&/^(file:|http:\/\/localhost|http:\/\/127\.)/.test(location.href)){var db=$("devbar");db.hidden=false;db.innerHTML="<b>Черновик.</b> Заполните <code>CFG.legal</code> (не хватает: "+missing.map(function(k){return LBL[k]}).join(", ")+") — иначе в документах останутся жёлтые заглушки. Тексты документов — шаблоны, покажите их юристу."+' <a href="#" id="devx" style="text-decoration:underline">скрыть</a>';$("devx").onclick=function(e){e.preventDefault();db.hidden=true}}
-if(missing.length&&window.console)console.warn("[DoroninTech] Не заполнены поля CFG.legal:",missing.join(", "));
 })();
 
 /* ===== предложение включить анимации ===== */
